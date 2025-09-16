@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale-1.0" />
+    <title>Sweet Nest Bakery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-color: #f8f7fa;
+        --primary-color: #9370db;
+        --primary-hover-color: #825bcd;
+        --logo-font: "Pacifico", cursive;
+        --body-font: "Inter", sans-serif;
+      }
+      body {
+        font-family: var(--body-font);
+        background-color: var(--bg-color);
+      }
+      .logo {
+        font-family: var(--logo-font);
+      }
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
+      }
+      .nav-link.active {
+        color: var(--primary-color);
+        font-weight: 600;
+        border-bottom: 2px solid var(--primary-color);
+      }
+      .btn-primary {
+        background-color: var(--primary-color);
+        color: white;
+        transition: background-color 0.3s;
+      }
+      .btn-primary:hover {
+        background-color: var(--primary-hover-color);
+      }
+      .payment-option label {
+        display: block;
+        padding: 1rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .payment-option input:checked + label {
+        border-color: var(--primary-color);
+        background-color: #f3e8ff;
+        box-shadow: 0 0 0 2px var(--primary-color);
+      }
+    </style>
+  </head>
+  <body class="text-gray-800">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-40">
+      <div
+        class="container mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <a
+          href="#"
+          class="logo text-3xl text-purple-800"
+          onclick="showPage('home')"
+          >Sweet Nest</a
+        >
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a
+            href="#"
+            class="nav-link text-gray-600 hover:text-purple-700 active"
+            data-page="home"
+            onclick="switchPage(event)"
+            >Home</a
+          >
+          <a
+            href="#"
+            class="nav-link text-gray-600 hover:text-purple-700"
+            data-page="menu"
+            onclick="switchPage(event)"
+            >Menu</a
+          >
+          <a
+            href="#"
+            class="nav-link text-gray-600 hover:text-purple-700"
+            data-page="custom-cake"
+            onclick="switchPage(event)"
+            >Custom Cakes</a
+          >
+          <a
+            href="#"
+            class="nav-link text-gray-600 hover:text-purple-700"
+            data-page="about"
+            onclick="switchPage(event)"
+            >About Us</a
+          >
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <div class="relative hidden md:block">
+            <input
+              type="text"
+              id="search-bar"
+              oninput="handleSearch(event)"
+              placeholder="Search for treats..."
+              class="w-48 lg:w-64 px-4 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-purple-400"
+            />
+            <svg
+              class="w-5 h-5 absolute top-1/2 right-4 transform -translate-y-1/2 text-gray-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              ></path>
+            </svg>
+          </div>
+          <button
+            class="text-gray-500 hover:text-purple-700 relative"
+            onclick="showPage('checkout')"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+              ></path>
+            </svg>
+            <span
+              id="cart-count"
+              class="absolute -top-2 -right-2 bg-purple-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center"
+              >0</span
+            >
+          </button>
+          <button
+            class="hidden md:block btn-primary px-5 py-2 rounded-full font-semibold"
+            onclick="showPage('login-register')"
+          >
+            Login/Register
+          </button>
+          <button
+            class="md:hidden text-gray-500 hover:text-purple-700"
+            id="mobile-menu-button"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16m-7 6h7"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile Menu -->
+      <div class="md:hidden hidden" id="mobile-menu">
+        <a
+          href="#"
+          class="block py-2 px-4 text-sm text-gray-700 hover:bg-purple-50"
+          data-page="home"
+          onclick="switchPage(event)"
+          >Home</a
+        >
+        <a
+          href="#"
+          class="block py-2 px-4 text-sm text-gray-700 hover:bg-purple-50"
+          data-page="menu"
+          onclick="switchPage(event)"
+          >Menu</a
+        >
+        <a
+          href="#"
+          class="block py-2 px-4 text-sm text-gray-700 hover:bg-purple-50"
+          data-page="custom-cake"
+          onclick="switchPage(event)"
+          >Custom Cakes</a
+        >
+        <a
+          href="#"
+          class="block py-2 px-4 text-sm text-gray-700 hover:bg-purple-50"
+          data-page="about"
+          onclick="switchPage(event)"
+          >About Us</a
+        >
+        <a
+          href="#"
+          class="block py-2 px-4 text-sm text-gray-700 hover:bg-purple-50"
+          onclick="showPage('login-register')"
+          >Login/Register</a
+        >
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Canvas 1: Home Page -->
+      <div id="home-page" class="page active">
+        <!-- Hero Section -->
+        <section
+          class="relative h-96 bg-cover bg-center"
+          style="
+            background-image: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1989&auto=format&fit=crop');
+          "
+        >
+          <div
+            class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center"
+          >
+            <div class="container mx-auto px-6 text-center">
+              <h1
+                class="text-4xl md:text-6xl font-bold text-white mb-4"
+                style="text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5)"
+              >
+                Creating Sweet Memories
+              </h1>
+              <p
+                class="text-lg md:text-xl text-white mb-8"
+                style="text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5)"
+              >
+                One cake at a time.
+              </p>
+              <button
+                onclick="showPage('custom-cake')"
+                class="btn-primary text-lg font-semibold px-8 py-3 rounded-full shadow-lg transform hover:scale-105"
+              >
+                Design Your Custom Cake
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="py-16">
+          <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-10">
+              Our Most Loved Treats
+            </h2>
+            <div
+              id="featured-products"
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+            >
+              <!-- Product cards will be rendered here -->
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Canvas 2: Menu Page -->
+      <div id="menu-page" class="page">
+        <div class="container mx-auto px-6 py-12">
+          <h1 class="text-4xl font-bold text-center mb-10">Our Menu</h1>
+          <div class="flex flex-col md:flex-row gap-8">
+            <!-- Filters -->
+            <aside class="md:w-1/4">
+              <div
+                id="category-filters"
+                class="bg-white p-6 rounded-lg shadow-md"
+              >
+                <h3 class="font-bold text-lg mb-4">Categories</h3>
+                <!-- Category links will be rendered here -->
+              </div>
+            </aside>
+            <!-- Product Grid -->
+            <section
+              id="product-grid"
+              class="md:w-3/4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+            >
+              <!-- Products will be dynamically loaded here -->
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- Canvas 3: Product Detail Page -->
+      <div id="product-detail-page" class="page">
+        <!-- Content will be injected here by JS -->
+      </div>
+
+      <!-- Canvas 4: Checkout Page -->
+      <div id="checkout-page" class="page">
+        <div class="container mx-auto px-6 py-12">
+          <h1 class="text-4xl font-bold text-center mb-10">
+            Your Cart & Checkout
+          </h1>
+          <div id="cart-view" class="grid lg:grid-cols-3 gap-12">
+            <!-- Cart content will be dynamically generated here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Canvas 5: Custom Cake Builder -->
+      <div id="custom-cake-page" class="page">
+        <div class="container mx-auto px-6 py-12">
+          <h1 class="text-4xl font-bold text-center mb-2">
+            Design Your Custom Cake
+          </h1>
+          <p class="text-center text-gray-600 mb-12">
+            Create a unique cake for your special occasion.
+          </p>
+          <div class="grid lg:grid-cols-2 gap-12">
+            <!-- Cake Preview -->
+            <div class="flex items-center justify-center">
+              <img
+                src="https://placehold.co/500x500/E6E6FA/FFFFFF?text=Your+Custom+Cake"
+                alt="Custom Cake Preview"
+                class="rounded-lg shadow-xl"
+              />
+            </div>
+            <!-- Customization Options -->
+            <div class="bg-white p-8 rounded-xl shadow-lg">
+              <form id="custom-cake-form">
+                <!-- Step 1: Size -->
+                <fieldset class="mb-6">
+                  <legend class="text-xl font-semibold mb-3">
+                    1. Choose a Size
+                  </legend>
+                  <div class="grid grid-cols-3 gap-4 text-center">
+                    <div>
+                      <input
+                        type="radio"
+                        name="cake-size"
+                        id="size-s"
+                        value="small"
+                        class="sr-only peer"
+                        onchange="updateCustomCakePrice()"
+                        checked
+                      />
+                      <label
+                        for="size-s"
+                        class="block p-4 border rounded-lg cursor-pointer peer-checked:border-purple-500 peer-checked:bg-purple-50 peer-checked:ring-2 peer-checked:ring-purple-500"
+                      >
+                        <span class="font-bold">Small</span>
+                        <span class="text-sm block text-gray-500"
+                          >6" (8-10 Serv.)</span
+                        >
+                      </label>
+                    </div>
+                    <div>
+                      <input
+                        type="radio"
+                        name="cake-size"
+                        id="size-m"
+                        value="medium"
+                        class="sr-only peer"
+                        onchange="updateCustomCakePrice()"
+                      />
+                      <label
+                        for="size-m"
+                        class="block p-4 border rounded-lg cursor-pointer peer-checked:border-purple-500 peer-checked:bg-purple-50 peer-checked:ring-2 peer-checked:ring-purple-500"
+                      >
+                        <span class="font-bold">Medium</span>
+                        <span class="text-sm block text-gray-500"
+                          >8" (12-15 Serv.)</span
+                        >
+                      </label>
+                    </div>
+                    <div>
+                      <input
+                        type="radio"
+                        name="cake-size"
+                        id="size-l"
+                        value="large"
+                        class="sr-only peer"
+                        onchange="updateCustomCakePrice()"
+                      />
+                      <label
+                        for="size-l"
+                        class="block p-4 border rounded-lg cursor-pointer peer-checked:border-purple-500 peer-checked:bg-purple-50 peer-checked:ring-2 peer-checked:ring-purple-500"
+                      >
+                        <span class="font-bold">Large</span>
+                        <span class="text-sm block text-gray-500"
+                          >10" (20-25 Serv.)</span
+                        >
+                      </label>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <!-- Step 2: Flavor -->
+                <fieldset class="mb-6">
+                  <legend class="text-xl font-semibold mb-3">
+                    2. Select a Flavor
+                  </legend>
+                  <select
+                    id="cake-flavor"
+                    class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
+                    onchange="updateCustomCakePrice()"
+                  >
+                    <option value="vanilla">Classic Vanilla</option>
+                    <option value="chocolate">Decadent Chocolate</option>
+                    <option value="red-velvet">Red Velvet</option>
+                    <option value="lemon">Zesty Lemon</option>
+                  </select>
+                </fieldset>
+
+                <!-- Step 3: Frosting -->
+                <fieldset class="mb-6">
+                  <legend class="text-xl font-semibold mb-3">
+                    3. Pick Your Frosting
+                  </legend>
+                  <div class="grid grid-cols-3 gap-4">
+                    <label
+                      class="flex items-center p-3 border rounded-lg cursor-pointer has-[:checked]:bg-purple-50 has-[:checked]:border-purple-400"
+                    >
+                      <input
+                        type="radio"
+                        name="frosting"
+                        value="buttercream"
+                        class="w-5 h-5 text-purple-600 focus:ring-purple-500"
+                        onchange="updateCustomCakePrice()"
+                        checked
+                      />
+                      <span class="ml-3 font-medium">Buttercream</span>
+                    </label>
+                    <label
+                      class="flex items-center p-3 border rounded-lg cursor-pointer has-[:checked]:bg-purple-50 has-[:checked]:border-purple-400"
+                    >
+                      <input
+                        type="radio"
+                        name="frosting"
+                        value="cream-cheese"
+                        class="w-5 h-5 text-purple-600 focus:ring-purple-500"
+                        onchange="updateCustomCakePrice()"
+                      />
+                      <span class="ml-3 font-medium">Cream Cheese</span>
+                    </label>
+                    <label
+                      class="flex items-center p-3 border rounded-lg cursor-pointer has-[:checked]:bg-purple-50 has-[:checked]:border-purple-400"
+                    >
+                      <input
+                        type="radio"
+                        name="frosting"
+                        value="fondant"
+                        class="w-5 h-5 text-purple-600 focus:ring-purple-500"
+                        onchange="updateCustomCakePrice()"
+                      />
+                      <span class="ml-3 font-medium">Fondant</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <!-- Step 4: Message -->
+                <fieldset>
+                  <legend class="text-xl font-semibold mb-3">
+                    4. Add a Message (Optional)
+                  </legend>
+                  <textarea
+                    id="cake-message"
+                    rows="3"
+                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
+                    placeholder="e.g., Happy Birthday, Alex!"
+                  ></textarea>
+                </fieldset>
+
+                <!-- Price & Add to cart -->
+                <div
+                  class="mt-8 pt-6 border-t flex justify-between items-center"
+                >
+                  <div>
+                    <p class="text-gray-600">Total Price:</p>
+                    <p
+                      id="custom-cake-price"
+                      class="text-3xl font-bold text-purple-800"
+                    >
+                      $40.00
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="addCustomCakeToCart()"
+                    class="btn-primary font-bold py-3 px-8 rounded-full text-lg"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Canvas 6: Login/Register Page -->
+      <div id="login-register-page" class="page">
+        <div class="container mx-auto px-6 py-16 flex justify-center">
+          <div class="w-full max-w-md bg-white p-8 rounded-xl shadow-lg">
+            <div class="flex border-b mb-6">
+              <button
+                id="login-tab"
+                class="w-1/2 py-3 text-center font-semibold border-b-2 border-purple-600 text-purple-600"
+              >
+                Login
+              </button>
+              <button
+                id="register-tab"
+                class="w-1/2 py-3 text-center font-semibold text-gray-500"
+              >
+                Register
+              </button>
+            </div>
+            <!-- Login Form -->
+            <form id="login-form">
+              <div class="mb-4">
+                <label
+                  for="login-email"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Email</label
+                >
+                <input
+                  type="email"
+                  id="login-email"
+                  class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  required
+                />
+              </div>
+              <div class="mb-6">
+                <label
+                  for="login-password"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Password</label
+                >
+                <input
+                  type="password"
+                  id="login-password"
+                  class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  required
+                />
+              </div>
+              <button
+                type="submit"
+                class="w-full btn-primary font-bold py-3 rounded-lg"
+              >
+                Login
+              </button>
+            </form>
+            <!-- Register Form -->
+            <form id="register-form" class="hidden">
+              <div class="mb-4">
+                <label
+                  for="register-name"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Full Name</label
+                >
+                <input
+                  type="text"
+                  id="register-name"
+                  class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  required
+                />
+              </div>
+              <div class="mb-4">
+                <label
+                  for="register-email"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Email</label
+                >
+                <input
+                  type="email"
+                  id="register-email"
+                  class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  required
+                />
+              </div>
+              <div class="mb-6">
+                <label
+                  for="register-password"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Password</label
+                >
+                <input
+                  type="password"
+                  id="register-password"
+                  class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  required
+                />
+              </div>
+              <button
+                type="submit"
+                class="w-full btn-primary font-bold py-3 rounded-lg"
+              >
+                Create Account
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Canvas 7: About Us Page -->
+      <div id="about-page" class="page">
+        <div class="container mx-auto px-6 py-16">
+          <div class="text-center">
+            <h1 class="text-5xl font-bold mb-4">About Sweet Nest</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+              From a humble beginning in 2019, Sweet Nest has grown into a
+              beloved local bakery in the heart of Yangon, known for our passion
+              for quality and creativity.
+            </p>
+          </div>
+          <div class="mt-16 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <img
+                src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=1974&auto=format&fit=crop"
+                class="rounded-lg shadow-2xl"
+                alt="Inside of the Sweet Nest bakery"
+              />
+            </div>
+            <div>
+              <h2 class="text-3xl font-bold mb-4">Our Story & Mission</h2>
+              <p class="text-gray-700 mb-4">
+                Sweet Nest was founded with a simple mission: to create
+                delightful, high-quality baked goods that bring joy to our
+                community. We believe in using only the freshest ingredients,
+                from locally sourced flour to premium Belgian chocolate. Each
+                cake, cookie, and loaf of bread is crafted with care and
+                attention to detail by our talented team of bakers.
+              </p>
+              <p class="text-gray-700">
+                Our goal is not just to sell pastries, but to be a part of your
+                celebrations. Whether it's a grand wedding cake or a simple
+                cupcake to brighten your day, we pour our hearts into every
+                creation, ensuring every bite is a memorable one.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Global Notification -->
+    <div
+      id="notification"
+      class="fixed bottom-5 right-5 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300"
+    >
+      <!-- Message will be injected here -->
+    </div>
+
+    <!-- Order Success Modal -->
+    <div
+      id="order-success-modal"
+      class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center hidden z-50 p-4"
+    >
+      <div
+        class="bg-white p-8 rounded-xl shadow-lg text-center max-w-sm mx-auto transform transition-all scale-95 opacity-0"
+        id="success-modal-content"
+      >
+        <div
+          class="mx-auto bg-green-100 rounded-full h-20 w-20 flex items-center justify-center"
+        >
+          <svg
+            class="h-12 w-12 text-green-500"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M5 13l4 4L19 7"
+            ></path>
+          </svg>
+        </div>
+        <h2 class="text-2xl font-bold mt-5 mb-2">Order Placed Successfully!</h2>
+        <p class="text-gray-600 mb-6">
+          Thank you for your purchase. You'll receive a confirmation email
+          shortly.
+        </p>
+        <button
+          onclick="closeSuccessModal()"
+          class="w-full btn-primary font-bold py-3 rounded-lg"
+        >
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // --- DATA ---
+      const mockProducts = [
+        {
+          id: 1,
+          name: "Chocolate Fudge Cake",
+          price: 25.0,
+          category: "Cakes",
+          rating: 5,
+          image:
+            "https://plus.unsplash.com/premium_photo-1723867233123-76f9c3e357ee?q=80&w=1567&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          description:
+            "A rich, multi-layered chocolate cake with a smooth fudge frosting. Perfect for any celebration.",
+        },
+        {
+          id: 2,
+          name: "Assorted Dozen Cookies",
+          price: 18.0,
+          category: "Cookies",
+          rating: 4,
+          image:
+            "https://plus.unsplash.com/premium_photo-1725384940601-af597d124a45?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          description:
+            "A delicious mix of our classic chocolate chip and oatmeal raisin cookies, baked fresh daily.",
+        },
+        {
+          id: 3,
+          name: "Red Velvet Cupcakes (6-pack)",
+          price: 22.0,
+          category: "Cupcakes",
+          rating: 5,
+          image:
+            "https://images.unsplash.com/photo-1610851467358-e2a4a5804335?q=80&w=1999&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          description:
+            "Six decadent red velvet cupcakes with our signature cream cheese frosting.",
+        },
+        {
+          id: 4,
+          name: "Margherita Pizza",
+          price: 15.0,
+          category: "Pizzas",
+          rating: 4,
+          image:
+            "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=2069&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          description:
+            "Classic pizza with a thin crust, fresh tomatoes, mozzarella, and basil.",
+        },
+        {
+          id: 5,
+          name: "Artisan Sourdough Loaf",
+          price: 7.5,
+          category: "Breads",
+          rating: 5,
+          image:
+            "https://plus.unsplash.com/premium_photo-1664547606517-42d7b1113290?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          description:
+            "A crusty, tangy sourdough loaf, naturally leavened and baked to perfection.",
+        },
+        {
+          id: 6,
+          name: "Sparkling Birthday Candles",
+          price: 4.5,
+          category: "Bakery-related merchandise",
+          rating: 5,
+          image:
+            "https://plus.unsplash.com/premium_photo-1736517212352-759d55e856d2?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          description:
+            "A pack of 24 decorative birthday candles to add that special sparkle to your celebration cake.",
+        },
+      ];
+
+      const customCakeOptions = {
+        basePrice: 30,
+        sizes: { small: 10, medium: 20, large: 35 },
+        flavors: { vanilla: 0, chocolate: 5, "red-velvet": 5, lemon: 3 },
+        frostings: { buttercream: 0, "cream-cheese": 5, fondant: 10 },
+      };
+
+      let cart = [];
+
+      // --- RENDER FUNCTIONS ---
+
+      function renderProductCard(product) {
+        return `
+                <div class="bg-white rounded-lg shadow-md overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                    <img src="${product.image}" alt="${
+          product.name
+        }" class="w-full h-48 object-cover cursor-pointer" onclick="showProductDetail(${
+          product.id
+        })">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold truncate" title="${
+                          product.name
+                        }">${product.name}</h3>
+                        <p class="text-gray-600 mb-2">$${product.price.toFixed(
+                          2
+                        )}</p>
+                        <button class="w-full btn-primary font-bold py-2 rounded-lg" onclick="addToCart(${
+                          product.id
+                        })">Add to Cart</button>
+                    </div>
+                </div>
+            `;
+      }
+
+      function renderProducts(containerId, products) {
+        const container = document.getElementById(containerId);
+        if (products.length === 0) {
+          container.innerHTML = `<p class="text-center text-gray-600 col-span-full">No products found.</p>`;
+          return;
+        }
+        container.innerHTML = products.map(renderProductCard).join("");
+      }
+
+      function renderCategories() {
+        const categories = [
+          "All",
+          ...new Set(mockProducts.map((p) => p.category)),
+        ];
+        const container = document.getElementById("category-filters");
+        container.innerHTML += `<div class="space-y-2 flex flex-col items-start">${categories
+          .map(
+            (c) =>
+              `<a href="#" class="px-3 py-1 rounded-full hover:bg-purple-100" onclick="filterProducts(event, '${c}')">${c}</a>`
+          )
+          .join("")}</div>`;
+      }
+
+      function showProductDetail(productId) {
+        const product = mockProducts.find((p) => p.id === productId);
+        const detailContainer = document.getElementById("product-detail-page");
+        detailContainer.innerHTML = `
+                <div class="container mx-auto px-6 py-12">
+                    <button onclick="showPage('menu')" class="text-purple-700 font-semibold mb-6 inline-flex items-center">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        Back to Menu
+                    </button>
+                    <div class="grid md:grid-cols-2 gap-12">
+                        <img src="${product.image}" alt="${
+          product.name
+        }" class="rounded-lg shadow-xl w-full">
+                        <div>
+                            <h1 class="text-4xl font-bold mb-3">${
+                              product.name
+                            }</h1>
+                            <p class="text-3xl text-purple-800 font-semibold mb-4">$${product.price.toFixed(
+                              2
+                            )}</p>
+                            <p class="text-gray-700 mb-6">${
+                              product.description
+                            }</p>
+                            <div class="flex items-center">
+                                <button class="btn-primary font-bold py-3 px-10 rounded-full text-lg" onclick="addToCart(${
+                                  product.id
+                                })">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+        showPage("product-detail");
+      }
+
+      function renderCart() {
+        const cartView = document.getElementById("cart-view");
+        if (cart.length === 0) {
+          cartView.innerHTML = `<div class="lg:col-span-3 text-center py-12">
+                    <h2 class="text-2xl font-semibold">Your cart is empty</h2>
+                    <p class="text-gray-600 mt-2 mb-6">Looks like you haven't added anything to your cart yet.</p>
+                    <button onclick="showPage('menu')" class="btn-primary font-bold py-3 px-8 rounded-full">Start Shopping</button>
+                </div>`;
+          return;
+        }
+
+        const cartItemsHtml = `
+                <div class="lg:col-span-2">
+                    <h2 class="text-2xl font-bold mb-6">Cart Items</h2>
+                    <div id="cart-items-container" class="space-y-4">
+                        ${cart
+                          .map((item) => {
+                            const product = mockProducts.find(
+                              (p) => p.id === item.productId
+                            );
+                            return `
+                                <div class="flex items-center bg-white p-4 rounded-lg shadow-md">
+                                    <img src="${product.image}" alt="${
+                              product.name
+                            }" class="w-20 h-20 object-cover rounded-md mr-4">
+                                    <div class="flex-1 min-w-0">
+                                        <h3 class="font-semibold truncate" title="${
+                                          product.name
+                                        }">${product.name}</h3>
+                                        <p class="text-sm text-gray-500">$${product.price.toFixed(
+                                          2
+                                        )}</p>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <button onclick="updateQuantity(${
+                                          item.productId
+                                        }, -1)" class="px-2 py-1 border rounded-md">-</button>
+                                        <span class="px-4 font-semibold">${
+                                          item.quantity
+                                        }</span>
+                                        <button onclick="updateQuantity(${
+                                          item.productId
+                                        }, 1)" class="px-2 py-1 border rounded-md">+</button>
+                                    </div>
+                                    <p class="font-bold w-24 text-right">$${(
+                                      product.price * item.quantity
+                                    ).toFixed(2)}</p>
+                                </div>`;
+                          })
+                          .join("")}
+                    </div>
+                </div>
+            `;
+
+        const subtotal = cart.reduce((sum, item) => {
+          const product = mockProducts.find((p) => p.id === item.productId);
+          return sum + product.price * item.quantity;
+        }, 0);
+        const tax = subtotal * 0.05;
+        const total = subtotal + tax;
+
+        const checkoutFormHtml = `
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h2 class="text-2xl font-bold mb-6">Order Summary</h2>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between"><span class="text-gray-600">Subtotal</span><span id="cart-subtotal" class="font-semibold">$${subtotal.toFixed(
+                          2
+                        )}</span></div>
+                        <div class="flex justify-between"><span class="text-gray-600">Tax (5%)</span><span id="cart-tax" class="font-semibold">$${tax.toFixed(
+                          2
+                        )}</span></div>
+                        <div class="flex justify-between text-xl font-bold border-t pt-3"><span >Total</span><span id="cart-total">$${total.toFixed(
+                          2
+                        )}</span></div>
+                    </div>
+                     <h3 class="text-xl font-bold mb-4">Payment Method</h3>
+                     <fieldset class="space-y-4">
+                        <div class="payment-option">
+                            <input type="radio" name="payment-method" id="payment-card" value="card" class="sr-only peer" checked>
+                            <label for="payment-card">Credit or Debit Card</label>
+                        </div>
+                        <div class="payment-option">
+                             <input type="radio" name="payment-method" id="payment-mobile" value="mobile" class="sr-only peer">
+                             <label for="payment-mobile">Mobile Payment</label>
+                        </div>
+                     </fieldset>
+                     <div id="mobile-payment-details" class="hidden mt-4 pl-6 border-l-2 border-gray-200">
+                         <p class="mb-3 text-sm text-gray-600">Select your mobile wallet:</p>
+                         <div class="flex items-center space-x-4">
+                            <label class="cursor-pointer border-2 border-transparent rounded-lg p-1 has-[:checked]:border-purple-500 has-[:checked]:ring-2 has-[:checked]:ring-purple-200">
+                                <input type="radio" name="mobile-wallet" value="kbz" class="sr-only">
+                                <img src="https://placehold.co/100x60/0033A0/FFFFFF?text=KBZ+Pay" alt="KBZ Pay" class="rounded-md">
+                            </label>
+                             <label class="cursor-pointer border-2 border-transparent rounded-lg p-1 has-[:checked]:border-purple-500 has-[:checked]:ring-2 has-[:checked]:ring-purple-200">
+                                <input type="radio" name="mobile-wallet" value="wave" class="sr-only">
+                                <img src="https://placehold.co/100x60/FFD700/000000?text=Wave+Pay" alt="Wave Pay" class="rounded-md">
+                            </label>
+                         </div>
+                     </div>
+                     <button onclick="placeOrder()" class="w-full btn-primary font-bold py-3 rounded-lg mt-6">Place Order</button>
+                </div>
+            `;
+        cartView.innerHTML = cartItemsHtml + checkoutFormHtml;
+
+        // Add event listener for payment method change
+        document
+          .querySelectorAll('input[name="payment-method"]')
+          .forEach((elem) => {
+            elem.addEventListener("change", function (event) {
+              const mobileDetails = document.getElementById(
+                "mobile-payment-details"
+              );
+              if (event.target.value === "mobile") {
+                mobileDetails.classList.remove("hidden");
+              } else {
+                mobileDetails.classList.add("hidden");
+              }
+            });
+          });
+      }
+
+      // --- INTERACTIVITY ---
+
+      function handleSearch(event) {
+        const searchTerm = event.target.value.toLowerCase();
+        const filteredProducts = mockProducts.filter((p) =>
+          p.name.toLowerCase().includes(searchTerm)
+        );
+        renderProducts("product-grid", filteredProducts);
+
+        if (
+          !document.getElementById("menu-page").classList.contains("active")
+        ) {
+          showPage("menu");
+          document
+            .querySelectorAll(".nav-link")
+            .forEach((link) => link.classList.remove("active"));
+          document
+            .querySelector('.nav-link[data-page="menu"]')
+            .classList.add("active");
+        }
+      }
+
+      function updateCustomCakePrice() {
+        let total = customCakeOptions.basePrice;
+        const form = document.getElementById("custom-cake-form");
+        if (!form) return;
+
+        const size = form.querySelector(
+          'input[name="cake-size"]:checked'
+        ).value;
+        total += customCakeOptions.sizes[size];
+
+        const flavor = form.querySelector("#cake-flavor").value;
+        total += customCakeOptions.flavors[flavor];
+
+        const frosting = form.querySelector(
+          'input[name="frosting"]:checked'
+        ).value;
+        total += customCakeOptions.frostings[frosting];
+
+        document.getElementById(
+          "custom-cake-price"
+        ).textContent = `$${total.toFixed(2)}`;
+      }
+
+      function addCustomCakeToCart() {
+        const size = document.querySelector(
+          'input[name="cake-size"]:checked'
+        ).value;
+        const flavor = document.getElementById("cake-flavor").value;
+        const frosting = document.querySelector(
+          'input[name="frosting"]:checked'
+        ).value;
+        const message = document.getElementById("cake-message").value;
+        const price = parseFloat(
+          document
+            .getElementById("custom-cake-price")
+            .textContent.replace("$", "")
+        );
+
+        const customCake = {
+          id: `custom-${Date.now()}`,
+          name: `Custom Cake (${size}, ${flavor})`,
+          price: price,
+          category: "Cakes",
+          image: "https://placehold.co/100x100/E6E6FA/333333?text=Custom+Cake",
+          description: `Size: ${size}, Flavor: ${flavor}, Frosting: ${frosting}, Message: "${message}"`,
+        };
+
+        if (!mockProducts.some((p) => p.id === customCake.id)) {
+          mockProducts.push(customCake);
+        }
+
+        addToCart(customCake.id);
+      }
+
+      function addToCart(productId) {
+        const existingItem = cart.find((item) => item.productId === productId);
+        if (existingItem) {
+          existingItem.quantity++;
+        } else {
+          cart.push({ productId: productId, quantity: 1 });
+        }
+        updateCartCount();
+        showNotification(
+          `${mockProducts.find((p) => p.id === productId).name} added to cart!`
+        );
+        // If on checkout page, re-render cart
+        if (
+          document.getElementById("checkout-page").classList.contains("active")
+        ) {
+          renderCart();
+        }
+      }
+
+      function updateQuantity(productId, change) {
+        const cartItem = cart.find((item) => item.productId === productId);
+        if (cartItem) {
+          cartItem.quantity += change;
+          if (cartItem.quantity <= 0) {
+            cart = cart.filter((item) => item.productId !== productId);
+          }
+        }
+        updateCartCount();
+        renderCart();
+      }
+
+      function updateCartCount() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById("cart-count").textContent = totalItems;
+      }
+
+      function placeOrder() {
+        const modal = document.getElementById("order-success-modal");
+        const modalContent = document.getElementById("success-modal-content");
+        modal.classList.remove("hidden");
+        // Trigger animation
+        setTimeout(() => {
+          modalContent.classList.remove("scale-95", "opacity-0");
+        }, 10);
+      }
+
+      function closeSuccessModal() {
+        const modal = document.getElementById("order-success-modal");
+        modal.classList.add("hidden");
+        cart = [];
+        updateCartCount();
+        showPage("home");
+      }
+
+      function filterProducts(event, category) {
+        event.preventDefault();
+        const filteredProducts =
+          category === "All"
+            ? mockProducts
+            : mockProducts.filter((p) => p.category === category);
+        renderProducts("product-grid", filteredProducts);
+
+        document
+          .querySelectorAll("#category-filters a")
+          .forEach((a) => a.classList.remove("bg-purple-200", "font-bold"));
+        event.target.classList.add("bg-purple-200", "font-bold");
+      }
+
+      function showNotification(message) {
+        const notification = document.getElementById("notification");
+        notification.textContent = message;
+        notification.classList.remove("translate-y-20", "opacity-0");
+        setTimeout(() => {
+          notification.classList.add("translate-y-20", "opacity-0");
+        }, 3000);
+      }
+
+      function showPage(pageId) {
+        document
+          .querySelectorAll(".page")
+          .forEach((page) => page.classList.remove("active"));
+        document.getElementById(`${pageId}-page`).classList.add("active");
+        window.scrollTo(0, 0);
+
+        // Special handling for checkout page to render cart
+        if (pageId === "checkout") {
+          renderCart();
+        }
+      }
+
+      function switchPage(event) {
+        event.preventDefault();
+        const pageId = event.target.dataset.page;
+        showPage(pageId);
+
+        // Update active link
+        document
+          .querySelectorAll(".nav-link")
+          .forEach((link) => link.classList.remove("active"));
+        document
+          .querySelectorAll(`.nav-link[data-page="${pageId}"]`)
+          .forEach((link) => link.classList.add("active"));
+
+        // Close mobile menu if open
+        document.getElementById("mobile-menu").classList.add("hidden");
+      }
+
+      // --- EVENT LISTENERS ---
+      document.addEventListener("DOMContentLoaded", () => {
+        renderProducts("featured-products", mockProducts.slice(0, 4));
+        renderProducts("product-grid", mockProducts);
+        renderCategories();
+        updateCustomCakePrice();
+        document.querySelector("#category-filters a").click(); // Default to 'All'
+
+        // Login/Register Tabs
+        const loginTab = document.getElementById("login-tab");
+        const registerTab = document.getElementById("register-tab");
+        const loginForm = document.getElementById("login-form");
+        const registerForm = document.getElementById("register-form");
+
+        loginTab.addEventListener("click", () => {
+          loginTab.classList.add("border-purple-600", "text-purple-600");
+          loginTab.classList.remove("text-gray-500");
+          registerTab.classList.remove("border-purple-600", "text-purple-600");
+          registerTab.classList.add("text-gray-500");
+          loginForm.classList.remove("hidden");
+          registerForm.classList.add("hidden");
+        });
+
+        registerTab.addEventListener("click", () => {
+          registerTab.classList.add("border-purple-600", "text-purple-600");
+          registerTab.classList.remove("text-gray-500");
+          loginTab.classList.remove("border-purple-600", "text-purple-600");
+          loginTab.classList.add("text-gray-500");
+          registerForm.classList.remove("hidden");
+          loginForm.classList.add("hidden");
+        });
+
+        // Mobile menu toggle
+        document
+          .getElementById("mobile-menu-button")
+          .addEventListener("click", () => {
+            document.getElementById("mobile-menu").classList.toggle("hidden");
+          });
+      });
+    </script>
+  </body>
+</html>

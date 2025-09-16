@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel - Sweet Nest Bakery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-color: #f8f7fa;
+        --primary-color: #9370db;
+        --primary-hover-color: #825bcd;
+        --logo-font: "Pacifico", cursive;
+        --body-font: "Inter", sans-serif;
+      }
+      body {
+        font-family: var(--body-font);
+      }
+      .logo {
+        font-family: var(--logo-font);
+      }
+      .sidebar-link {
+        transition: all 0.2s;
+      }
+      .sidebar-link:hover,
+      .sidebar-link.active {
+        background-color: var(--primary-color);
+        color: white;
+        transform: translateX(5px);
+      }
+      .admin-page {
+        display: none;
+      }
+      .admin-page.active {
+        display: block;
+      }
+      .table-action-button {
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        transition: background-color 0.2s;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100">
+    <div class="flex h-screen bg-gray-200">
+      <!-- Sidebar -->
+      <div class="w-64 bg-gray-800 text-white flex flex-col">
+        <div class="p-6 text-center">
+          <a href="#" class="logo text-3xl text-white">Sweet Nest</a>
+          <p class="text-sm text-gray-400">Admin Panel</p>
+        </div>
+        <nav id="sidebar-nav" class="flex-1 px-4 py-2 space-y-2">
+          <a
+            href="#"
+            onclick="showAdminPage('dashboard')"
+            class="sidebar-link active flex items-center px-4 py-2 rounded-lg"
+            data-page="dashboard"
+          >
+            <svg
+              class="w-5 h-5 mr-3"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+              ></path>
+            </svg>
+            Dashboard
+          </a>
+          <a
+            href="#"
+            onclick="showAdminPage('orders')"
+            class="sidebar-link flex items-center px-4 py-2 rounded-lg"
+            data-page="orders"
+          >
+            <svg
+              class="w-5 h-5 mr-3"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+              ></path>
+            </svg>
+            Orders
+          </a>
+          <a
+            href="#"
+            onclick="showAdminPage('products')"
+            class="sidebar-link flex items-center px-4 py-2 rounded-lg"
+            data-page="products"
+          >
+            <svg
+              class="w-5 h-5 mr-3"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"
+              ></path>
+            </svg>
+            Products
+          </a>
+          <a
+            href="#"
+            onclick="showAdminPage('customers')"
+            class="sidebar-link flex items-center px-4 py-2 rounded-lg"
+            data-page="customers"
+          >
+            <svg
+              class="w-5 h-5 mr-3"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M15 21a6 6 0 00-9-5.197M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+              ></path>
+            </svg>
+            Customers
+          </a>
+          <a
+            href="#"
+            onclick="showAdminPage('employees')"
+            class="sidebar-link flex items-center px-4 py-2 rounded-lg"
+            data-page="employees"
+          >
+            <svg
+              class="w-5 h-5 mr-3"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+              ></path>
+            </svg>
+            Employees
+          </a>
+          <a
+            href="#"
+            onclick="showAdminPage('reports')"
+            class="sidebar-link flex items-center px-4 py-2 rounded-lg"
+            data-page="reports"
+          >
+            <svg
+              class="w-5 h-5 mr-3"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              ></path>
+            </svg>
+            Reports
+          </a>
+        </nav>
+        <div class="p-4 border-t border-gray-700">
+          <a
+            href="#"
+            class="sidebar-link flex items-center px-4 py-2 rounded-lg"
+          >
+            <svg
+              class="w-5 h-5 mr-3"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+              ></path>
+            </svg>
+            Logout
+          </a>
+        </div>
+      </div>
+
+      <!-- Main content -->
+      <div class="flex-1 flex flex-col overflow-hidden">
+        <header class="bg-white shadow p-4 flex justify-between items-center">
+          <h1 id="main-header" class="text-2xl font-bold text-gray-800">
+            Dashboard
+          </h1>
+          <div class="flex items-center space-x-4">
+            <span class="text-gray-600">Welcome, Admin!</span>
+            <img
+              src="https://placehold.co/40x40/E6E6FA/333333?text=A"
+              alt="Admin"
+              class="rounded-full"
+            />
+          </div>
+        </header>
+
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-200 p-6">
+          <!-- Dashboard Page -->
+          <div id="dashboard-page" class="admin-page active">
+            <!-- Dashboard content from original design -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-gray-500">Total Sales</h3>
+                <p class="text-3xl font-bold text-purple-700">$12,450</p>
+              </div>
+              <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-gray-500">New Orders</h3>
+                <p class="text-3xl font-bold text-purple-700">32</p>
+              </div>
+              <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-gray-500">Total Customers</h3>
+                <p class="text-3xl font-bold text-purple-700">215</p>
+              </div>
+              <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-gray-500">Pending Deliveries</h3>
+                <p class="text-3xl font-bold text-purple-700">12</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+              <div class="lg:col-span-2 bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-4">Recent Orders</h3>
+                <table class="w-full text-left">
+                  <thead>
+                    <tr class="border-b">
+                      <th class="py-2 px-4">Order ID</th>
+                      <th class="py-2 px-4">Customer</th>
+                      <th class="py-2 px-4">Amount</th>
+                      <th class="py-2 px-4">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="border-b">
+                      <td class="py-3 px-4">#1056</td>
+                      <td class="py-3 px-4">John Doe</td>
+                      <td class="py-3 px-4">$45.00</td>
+                      <td class="py-3 px-4">
+                        <span
+                          class="bg-green-200 text-green-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded-full"
+                          >Completed</span
+                        >
+                      </td>
+                    </tr>
+                    <tr class="border-b">
+                      <td class="py-3 px-4">#1055</td>
+                      <td class="py-3 px-4">Jane Smith</td>
+                      <td class="py-3 px-4">$120.50</td>
+                      <td class="py-3 px-4">
+                        <span
+                          class="bg-yellow-200 text-yellow-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded-full"
+                          >Processing</span
+                        >
+                      </td>
+                    </tr>
+                    <tr class="border-b">
+                      <td class="py-3 px-4">#1054</td>
+                      <td class="py-3 px-4">Alex Johnson</td>
+                      <td class="py-3 px-4">$22.00</td>
+                      <td class="py-3 px-4">
+                        <span
+                          class="bg-blue-200 text-blue-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded-full"
+                          >Shipped</span
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4">#1053</td>
+                      <td class="py-3 px-4">Emily Brown</td>
+                      <td class="py-3 px-4">$78.00</td>
+                      <td class="py-3 px-4">
+                        <span
+                          class="bg-red-200 text-red-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded-full"
+                          >Cancelled</span
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-4">Top Selling Products</h3>
+                <ul>
+                  <li class="flex justify-between py-2 border-b">
+                    <span>Chocolate Fudge Cake</span
+                    ><span class="font-bold">120 sold</span>
+                  </li>
+                  <li class="flex justify-between py-2 border-b">
+                    <span>Red Velvet Cupcakes</span
+                    ><span class="font-bold">95 sold</span>
+                  </li>
+                  <li class="flex justify-between py-2 border-b">
+                    <span>Artisan Sourdough Loaf</span
+                    ><span class="font-bold">80 sold</span>
+                  </li>
+                  <li class="flex justify-between py-2">
+                    <span>Custom Cakes</span
+                    ><span class="font-bold">65 sold</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Orders Page -->
+          <div id="orders-page" class="admin-page">
+            <div class="bg-white p-6 rounded-lg shadow-md">
+              <h3 class="text-xl font-semibold mb-4">Manage Orders</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                  <thead>
+                    <tr class="bg-gray-100 border-b">
+                      <th class="py-3 px-4">Order ID</th>
+                      <th class="py-3 px-4">Customer</th>
+                      <th class="py-3 px-4">Date</th>
+                      <th class="py-3 px-4">Amount</th>
+                      <th class="py-3 px-4">Status</th>
+                      <th class="py-3 px-4">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="orders-table-body">
+                    <!-- JS will render rows here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Products Page -->
+          <div id="products-page" class="admin-page">
+            <div class="bg-white p-6 rounded-lg shadow-md">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold">Manage Products</h3>
+                <button
+                  class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg"
+                >
+                  Add New Product
+                </button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                  <thead>
+                    <tr class="bg-gray-100 border-b">
+                      <th class="py-3 px-4">ID</th>
+                      <th class="py-3 px-4">Name</th>
+                      <th class="py-3 px-4">Category</th>
+                      <th class="py-3 px-4">Price</th>
+                      <th class="py-3 px-4">Stock</th>
+                      <th class="py-3 px-4">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="products-table-body">
+                    <!-- JS will render rows here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customers Page -->
+          <div id="customers-page" class="admin-page">
+            <div class="bg-white p-6 rounded-lg shadow-md">
+              <h3 class="text-xl font-semibold mb-4">Customer Details</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                  <thead>
+                    <tr class="bg-gray-100 border-b">
+                      <th class="py-3 px-4">ID</th>
+                      <th class="py-3 px-4">Name</th>
+                      <th class="py-3 px-4">Email</th>
+                      <th class="py-3 px-4">Phone</th>
+                      <th class="py-3 px-4">Total Orders</th>
+                    </tr>
+                  </thead>
+                  <tbody id="customers-table-body">
+                    <!-- JS will render rows here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Employees Page -->
+          <div id="employees-page" class="admin-page">
+            <div class="bg-white p-6 rounded-lg shadow-md">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold">Manage Employees</h3>
+                <button
+                  class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg"
+                >
+                  Add New Employee
+                </button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                  <thead>
+                    <tr class="bg-gray-100 border-b">
+                      <th class="py-3 px-4">ID</th>
+                      <th class="py-3 px-4">Name</th>
+                      <th class="py-3 px-4">Role</th>
+                      <th class="py-3 px-4">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="employees-table-body">
+                    <!-- JS will render rows here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reports Page -->
+          <div id="reports-page" class="admin-page">
+            <div class="bg-white p-6 rounded-lg shadow-md">
+              <div id="report-selector">
+                <h3 class="text-xl font-semibold mb-4">Generate Reports</h3>
+                <div
+                  class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+                >
+                  <button
+                    onclick="generateReport('top-selling')"
+                    class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-4 rounded-lg"
+                  >
+                    Top-Selling Products
+                  </button>
+                  <button
+                    onclick="generateReport('yearly-income')"
+                    class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-4 rounded-lg"
+                  >
+                    Total Yearly Income
+                  </button>
+                  <button
+                    onclick="generateReport('profit-loss')"
+                    class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-4 rounded-lg"
+                  >
+                    Profit & Loss Report
+                  </button>
+                  <button
+                    onclick="generateReport('stock')"
+                    class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-4 rounded-lg"
+                  >
+                    Product Stock Report
+                  </button>
+                  <button
+                    onclick="generateReport('customer-orders')"
+                    class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-4 rounded-lg"
+                  >
+                    Customer Order Report
+                  </button>
+                </div>
+              </div>
+              <div id="report-display-area" class="hidden">
+                <!-- JS will render the selected report here -->
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script>
+      // --- MOCK DATA ---
+      const mockOrders = [
+        {
+          id: 1056,
+          customerName: "John Doe",
+          date: "2025-09-16",
+          amount: 45.0,
+          status: "Completed",
+        },
+        {
+          id: 1055,
+          customerName: "Jane Smith",
+          date: "2025-09-16",
+          amount: 120.5,
+          status: "Processing",
+        },
+        {
+          id: 1054,
+          customerName: "Alex Johnson",
+          date: "2025-09-15",
+          amount: 22.0,
+          status: "Shipped",
+        },
+        {
+          id: 1053,
+          customerName: "Emily Brown",
+          date: "2025-09-15",
+          amount: 78.0,
+          status: "Cancelled",
+        },
+        {
+          id: 1052,
+          customerName: "Michael Lee",
+          date: "2025-09-14",
+          amount: 35.0,
+          status: "Completed",
+        },
+      ];
+
+      const mockProducts = [
+        {
+          id: 1,
+          name: "Chocolate Fudge Cake",
+          category: "Cakes",
+          price: 25.0,
+          stock: 15,
+          sold: 120,
+        },
+        {
+          id: 2,
+          name: "Assorted Dozen Cookies",
+          category: "Cookies",
+          price: 18.0,
+          stock: 40,
+          sold: 250,
+        },
+        {
+          id: 3,
+          name: "Red Velvet Cupcakes (6-pack)",
+          category: "Cupcakes",
+          price: 22.0,
+          stock: 25,
+          sold: 180,
+        },
+        {
+          id: 4,
+          name: "Margherita Pizza",
+          category: "Pizzas",
+          price: 15.0,
+          stock: 30,
+          sold: 90,
+        },
+        {
+          id: 5,
+          name: "Artisan Sourdough Loaf",
+          category: "Breads",
+          price: 7.5,
+          stock: 50,
+          sold: 300,
+        },
+        {
+          id: 6,
+          name: "Sparkling Birthday Candles",
+          category: "Merchandise",
+          price: 4.5,
+          stock: 100,
+          sold: 50,
+        },
+      ];
+
+      const mockCustomers = [
+        {
+          id: 1,
+          name: "John Doe",
+          email: "john.d@example.com",
+          phone: "555-1234",
+          totalOrders: 5,
+        },
+        {
+          id: 2,
+          name: "Jane Smith",
+          email: "jane.s@example.com",
+          phone: "555-5678",
+          totalOrders: 8,
+        },
+        {
+          id: 3,
+          name: "Alex Johnson",
+          email: "alex.j@example.com",
+          phone: "555-8765",
+          totalOrders: 2,
+        },
+        {
+          id: 4,
+          name: "Emily Brown",
+          email: "emily.b@example.com",
+          phone: "555-4321",
+          totalOrders: 12,
+        },
+      ];
+
+      const mockEmployees = [
+        { id: 1, name: "Admin User", role: "Manager" },
+        { id: 2, name: "Sarah Miller", role: "Baker" },
+        { id: 3, name: "Chris Garcia", role: "Cashier" },
+        { id: 4, name: "Jessica Rodriguez", role: "Delivery Staff" },
+      ];
+
+      // --- RENDER FUNCTIONS ---
+      function renderOrdersTable() {
+        const tableBody = document.getElementById("orders-table-body");
+        const statusColors = {
+          Processing: "bg-yellow-200 text-yellow-800",
+          Shipped: "bg-blue-200 text-blue-800",
+          Completed: "bg-green-200 text-green-800",
+          Cancelled: "bg-red-200 text-red-800",
+        };
+        tableBody.innerHTML = mockOrders
+          .map(
+            (order) => `
+                <tr class="border-b hover:bg-gray-50">
+                    <td class="py-3 px-4 font-medium text-gray-800">#${
+                      order.id
+                    }</td>
+                    <td class="py-3 px-4">${order.customerName}</td>
+                    <td class="py-3 px-4">${order.date}</td>
+                    <td class="py-3 px-4">$${order.amount.toFixed(2)}</td>
+                    <td class="py-3 px-4"><span class="text-xs font-semibold mr-2 px-2.5 py-0.5 rounded-full ${
+                      statusColors[order.status]
+                    }">${order.status}</span></td>
+                    <td class="py-3 px-4"><button class="text-purple-600 hover:text-purple-800 font-semibold">View</button></td>
+                </tr>
+            `
+          )
+          .join("");
+      }
+
+      function renderProductsTable() {
+        const tableBody = document.getElementById("products-table-body");
+        tableBody.innerHTML = mockProducts
+          .map(
+            (p) => `
+                <tr class="border-b hover:bg-gray-50">
+                    <td class="py-3 px-4 font-medium text-gray-800">${p.id}</td>
+                    <td class="py-3 px-4">${p.name}</td>
+                    <td class="py-3 px-4">${p.category}</td>
+                    <td class="py-3 px-4">$${p.price.toFixed(2)}</td>
+                    <td class="py-3 px-4">${p.stock}</td>
+                    <td class="py-3 px-4 space-x-2">
+                        <button class="table-action-button bg-blue-100 text-blue-700 hover:bg-blue-200">Edit</button>
+                        <button class="table-action-button bg-red-100 text-red-700 hover:bg-red-200">Delete</button>
+                    </td>
+                </tr>
+            `
+          )
+          .join("");
+      }
+
+      function renderCustomersTable() {
+        const tableBody = document.getElementById("customers-table-body");
+        tableBody.innerHTML = mockCustomers
+          .map(
+            (c) => `
+                <tr class="border-b hover:bg-gray-50">
+                    <td class="py-3 px-4 font-medium text-gray-800">${c.id}</td>
+                    <td class="py-3 px-4">${c.name}</td>
+                    <td class="py-3 px-4">${c.email}</td>
+                    <td class="py-3 px-4">${c.phone}</td>
+                    <td class="py-3 px-4">${c.totalOrders}</td>
+                </tr>
+            `
+          )
+          .join("");
+      }
+
+      function renderEmployeesTable() {
+        const tableBody = document.getElementById("employees-table-body");
+        tableBody.innerHTML = mockEmployees
+          .map(
+            (e) => `
+                 <tr class="border-b hover:bg-gray-50">
+                    <td class="py-3 px-4 font-medium text-gray-800">${e.id}</td>
+                    <td class="py-3 px-4">${e.name}</td>
+                    <td class="py-3 px-4">${e.role}</td>
+                    <td class="py-3 px-4 space-x-2">
+                        <button class="table-action-button bg-blue-100 text-blue-700 hover:bg-blue-200">Edit</button>
+                        <button class="table-action-button bg-red-100 text-red-700 hover:bg-red-200">Delete</button>
+                    </td>
+                </tr>
+            `
+          )
+          .join("");
+      }
+
+      // --- PAGE SWITCHING ---
+      function showAdminPage(pageId) {
+        document
+          .querySelectorAll(".admin-page")
+          .forEach((page) => page.classList.remove("active"));
+        document.getElementById(`${pageId}-page`).classList.add("active");
+
+        document
+          .querySelectorAll("#sidebar-nav .sidebar-link")
+          .forEach((link) => {
+            link.classList.remove("active");
+            if (link.dataset.page === pageId) link.classList.add("active");
+          });
+
+        const header = document.getElementById("main-header");
+        header.textContent = pageId.charAt(0).toUpperCase() + pageId.slice(1);
+      }
+
+      // --- REPORT GENERATION ---
+      function showReportSelector() {
+        document.getElementById("report-selector").classList.remove("hidden");
+        document.getElementById("report-display-area").classList.add("hidden");
+      }
+
+      function generateReport(reportType) {
+        const displayArea = document.getElementById("report-display-area");
+        let content = "";
+        let title = "";
+
+        switch (reportType) {
+          case "top-selling":
+            title = "Top-Selling Products Report";
+            const topProducts = [...mockProducts].sort(
+              (a, b) => b.sold - a.sold
+            );
+            content = `
+                        <table class="w-full text-left">
+                            <thead><tr class="bg-gray-100 border-b"><th class="py-3 px-4">Rank</th><th class="py-3 px-4">Product</th><th class="py-3 px-4">Units Sold</th></tr></thead>
+                            <tbody>${topProducts
+                              .map(
+                                (p, i) => `
+                                <tr class="border-b">
+                                    <td class="py-3 px-4 font-medium">${
+                                      i + 1
+                                    }</td>
+                                    <td class="py-3 px-4">${p.name}</td>
+                                    <td class="py-3 px-4">${p.sold}</td>
+                                </tr>`
+                              )
+                              .join("")}
+                            </tbody>
+                        </table>`;
+            break;
+          case "yearly-income":
+            title = "Total Yearly Income Report (2025)";
+            const yearlyIncome = [
+              { month: "Jan", income: 15500 },
+              { month: "Feb", income: 12300 },
+              { month: "Mar", income: 18700 },
+              { month: "Apr", income: 16200 },
+              { month: "May", income: 21000 },
+              { month: "Jun", income: 23500 },
+              { month: "Jul", income: 22000 },
+              { month: "Aug", income: 25000 },
+            ];
+            const totalIncome = yearlyIncome.reduce(
+              (sum, item) => sum + item.income,
+              0
+            );
+            content = `
+                        <table class="w-full text-left">
+                            <thead><tr class="bg-gray-100 border-b"><th class="py-3 px-4">Month</th><th class="py-3 px-4">Income</th></tr></thead>
+                            <tbody>${yearlyIncome
+                              .map(
+                                (m) =>
+                                  `<tr class="border-b"><td class="py-3 px-4">${
+                                    m.month
+                                  }</td><td class="py-3 px-4">$${m.income.toFixed(
+                                    2
+                                  )}</td></tr>`
+                              )
+                              .join("")}
+                                <tr class="bg-gray-100 font-bold"><td class="py-3 px-4">Total</td><td class="py-3 px-4">$${totalIncome.toFixed(
+                                  2
+                                )}</td></tr>
+                            </tbody>
+                        </table>`;
+            break;
+          case "profit-loss":
+            title = "Profit & Loss Report (August 2025)";
+            const revenue = 25000;
+            const cogs = 11250;
+            const expenses = 6500;
+            const grossProfit = revenue - cogs;
+            const netProfit = grossProfit - expenses;
+            content = `
+                        <div class="space-y-4">
+                            <div class="flex justify-between border-b pb-2"><span class="font-medium">Total Revenue:</span><span>$${revenue.toFixed(
+                              2
+                            )}</span></div>
+                            <div class="flex justify-between border-b pb-2"><span class="font-medium">Cost of Goods Sold (COGS):</span><span>-$${cogs.toFixed(
+                              2
+                            )}</span></div>
+                            <div class="flex justify-between border-b pb-2 text-lg font-bold"><span >Gross Profit:</span><span>$${grossProfit.toFixed(
+                              2
+                            )}</span></div>
+                             <div class="flex justify-between border-b pb-2"><span class="font-medium">Operating Expenses:</span><span>-$${expenses.toFixed(
+                               2
+                             )}</span></div>
+                             <div class="flex justify-between pt-2 text-xl font-bold text-green-600"><span >Net Profit:</span><span>$${netProfit.toFixed(
+                               2
+                             )}</span></div>
+                        </div>`;
+            break;
+          case "stock":
+            title = "Product Stock Report";
+            content = `
+                        <table class="w-full text-left">
+                             <thead><tr class="bg-gray-100 border-b"><th class="py-3 px-4">Product</th><th class="py-3 px-4">Category</th><th class="py-3 px-4">Stock Level</th></tr></thead>
+                             <tbody>${mockProducts
+                               .map(
+                                 (p) => `
+                                <tr class="border-b ${
+                                  p.stock < 20 ? "bg-red-50 text-red-800" : ""
+                                }">
+                                    <td class="py-3 px-4">${p.name}</td>
+                                    <td class="py-3 px-4">${p.category}</td>
+                                    <td class="py-3 px-4 font-bold">${
+                                      p.stock
+                                    } ${p.stock < 20 ? "(Low)" : ""}</td>
+                                </tr>`
+                               )
+                               .join("")}
+                             </tbody>
+                        </table>`;
+            break;
+          case "customer-orders":
+            title = "Customer Order Report";
+            content = `
+                        <table class="w-full text-left">
+                             <thead><tr class="bg-gray-100 border-b"><th class="py-3 px-4">Customer Name</th><th class="py-3 px-4">Total Orders</th></tr></thead>
+                             <tbody>${mockCustomers
+                               .sort((a, b) => b.totalOrders - a.totalOrders)
+                               .map(
+                                 (c) => `
+                                <tr class="border-b">
+                                    <td class="py-3 px-4">${c.name}</td>
+                                    <td class="py-3 px-4">${c.totalOrders}</td>
+                                </tr>`
+                               )
+                               .join("")}
+                             </tbody>
+                        </table>`;
+            break;
+        }
+
+        displayArea.innerHTML = `
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-semibold">${title}</h3>
+                    <button onclick="showReportSelector()" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg">Back</button>
+                </div>
+                <div>${content}</div>
+            `;
+
+        document.getElementById("report-selector").classList.add("hidden");
+        displayArea.classList.remove("hidden");
+      }
+
+      // --- INITIALIZATION ---
+      document.addEventListener("DOMContentLoaded", () => {
+        renderOrdersTable();
+        renderProductsTable();
+        renderCustomersTable();
+        renderEmployeesTable();
+      });
+    </script>
+  </body>
+</html>
